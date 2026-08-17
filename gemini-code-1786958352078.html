@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zero Out Toxic Production | Mercury-Added Cosmetics Report</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .badge-danger { background-color: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
+    .badge-safe { background-color: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Navigation -->
+  <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <span class="w-8 h-8 rounded-full bg-rose-600 flex items-center justify-center font-bold text-white shadow-md">Hg</span>
+        <div>
+          <h1 class="text-white font-bold text-base leading-tight">ZERO MERCURY WORKING GROUP</h1>
+          <p class="text-slate-400 text-xs">Global Skin-Lightening Surveillance Database</p>
+        </div>
+      </div>
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-300">
+        <a href="#overview" class="hover:text-rose-400 transition">Executive Overview</a>
+        <a href="#analytics" class="hover:text-rose-400 transition">Data Analytics</a>
+        <a href="#database" class="hover:text-rose-400 transition">Testing Database</a>
+        <a href="#producers" class="hover:text-rose-400 transition">Manufacturer Watchlist</a>
+        <a href="#action" class="hover:text-rose-400 transition">Policy Roadmaps</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-b from-slate-900 to-slate-800 text-white py-14 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30 mb-4">
+          <i data-lucide="alert-triangle" class="w-4 h-4"></i> Minamata Convention COP-6 Surveillance Initiative
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+          Zero Out Toxic Production: Ending Illegal Mercury In Cosmetics
+        </h2>
+        <p class="text-slate-300 text-base leading-relaxed mb-6">
+          Despite international treaties prohibiting the manufacture and export of cosmetics exceeding <strong>1 ppm</strong> mercury, millions of adulterated creams containing up to <strong>24,000 ppm</strong> continue to be manufactured and sold through global e-commerce and retail channels.
+        </p>
+      </div>
+
+      <!-- KPI Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+        <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700 shadow-sm">
+          <p class="text-xs uppercase font-medium text-slate-400">Global Annual Production</p>
+          <p class="text-2xl font-black text-rose-400 mt-1">~66,000,000</p>
+          <p class="text-xs text-slate-400 mt-1">Adulterated units produced / year</p>
+        </div>
+        <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700 shadow-sm">
+          <p class="text-xs uppercase font-medium text-slate-400">Toxic Mercury Input</p>
+          <p class="text-2xl font-black text-amber-400 mt-1">>110 Metric Tons</p>
+          <p class="text-xs text-slate-400 mt-1">Mercury compounds formulated annually</p>
+        </div>
+        <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700 shadow-sm">
+          <p class="text-xs uppercase font-medium text-slate-400">Study Non-Compliance Rate</p>
+          <p class="text-2xl font-black text-rose-500 mt-1">94.6%</p>
+          <p class="text-xs text-slate-400 mt-1">35 of 37 target samples exceeded 1 ppm</p>
+        </div>
+        <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700 shadow-sm">
+          <p class="text-xs uppercase font-medium text-slate-400">Peak Contamination Level</p>
+          <p class="text-2xl font-black text-indigo-400 mt-1">24,000 ppm</p>
+          <p class="text-xs text-slate-400 mt-1">24,000× above international legal limit</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+    <!-- Analytics Charts Section -->
+    <section id="analytics" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      
+      <!-- Chart 1: Global Hubs -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-slate-800 text-lg">Global Manufacturing Hubs (% Share)</h3>
+          <i data-lucide="globe" class="w-5 h-5 text-slate-400"></i>
+        </div>
+        <div class="relative h-64">
+          <canvas id="hubChart"></canvas>
+        </div>
+        <p class="text-xs text-slate-500 mt-4 text-center">Based on packaging country of origin declared in ZMWG Global Database.</p>
+      </div>
+
+      <!-- Chart 2: Average Tested Levels -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-slate-800 text-lg">Average Mercury Concentration by Brand (ppm)</h3>
+          <i data-lucide="bar-chart-2" class="w-5 h-5 text-slate-400"></i>
+        </div>
+        <div class="relative h-64">
+          <canvas id="brandChart"></canvas>
+        </div>
+        <p class="text-xs text-slate-500 mt-4 text-center">Legal threshold under Minamata Convention is strictly $\le$ 1 ppm.</p>
+      </div>
+    </section>
+
+    <!-- Interactive Testing Database -->
+    <section id="database" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="p-6 border-b border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-bold text-slate-800 text-xl">2024–2025 Product Testing Database</h3>
+            <p class="text-xs text-slate-500 mt-1">Search, filter, and inspect sampled whitening creams across study test markets.</p>
+          </div>
+          
+          <!-- Filters -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative">
+              <input type="text" id="tableSearch" placeholder="Search brand, country, platform..." 
+                class="pl-9 pr-4 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none w-56 sm:w-64" />
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+            </div>
+            
+            <select id="countryFilter" class="border border-slate-300 rounded-lg text-sm px-3 py-2 bg-white focus:ring-2 focus:ring-rose-500 focus:outline-none">
+              <option value="ALL">All Countries</option>
+              <option value="Pakistan">Pakistan</option>
+              <option value="United States">United States</option>
+              <option value="Philippines">Philippines</option>
+              <option value="Kenya">Kenya</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="overflow-x-auto max-h-[480px]">
+        <table class="w-full text-left text-sm text-slate-700">
+          <thead class="bg-slate-100 text-slate-700 font-semibold sticky top-0 z-10 border-b border-slate-200">
+            <tr>
+              <th class="px-6 py-3.5">Brand & Product Name</th>
+              <th class="px-6 py-3.5">Country Purchased</th>
+              <th class="px-6 py-3.5">Sales Channel / Platform</th>
+              <th class="px-6 py-3.5 text-right">Tested Mercury (ppm)</th>
+              <th class="px-6 py-3.5 text-center">Compliance Status</th>
+            </tr>
+          </thead>
+          <tbody id="databaseTableBody" class="divide-y divide-slate-200">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+      <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center text-xs text-slate-500">
+        <span id="recordCount">Showing all target samples</span>
+        <span>Standard testing limits: 1 ppm (Parts Per Million)</span>
+      </div>
+    </section>
+
+    <!-- Manufacturer & Brand Watchlist Section -->
+    <section id="producers" class="space-y-6">
+      <div>
+        <h3 class="font-bold text-slate-800 text-xl">Manufacturer & Regulatory Watchlist</h3>
+        <p class="text-sm text-slate-500 mt-1">Confirmed alert listings and reported corporate sources (Annex J / MPP Minamata Submissions).</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Card 1 -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase text-rose-600 bg-rose-50 px-2 py-0.5 rounded">Poonia Brothers Pvt. Ltd</span>
+              <span class="text-xs text-slate-400">Pakistan / UAE</span>
+            </div>
+            <h4 class="font-bold text-slate-800 text-base">Faiza Beauty Cream / Aneeza Gold</h4>
+            <p class="text-xs text-slate-500 mt-2">10km Hafizabad Rd, Gujranwala, Pakistan. Tested levels up to <strong>28,500 ppm</strong>.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-600 font-medium">Regulatory Alerts:</span>
+            <span class="text-slate-800 font-semibold">EU Safety Gate, US FDA, NYC DoH, UAE</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase text-rose-600 bg-rose-50 px-2 py-0.5 rounded">Goree Cosmetics</span>
+              <span class="text-xs text-slate-400">Pakistan</span>
+            </div>
+            <h4 class="font-bold text-slate-800 text-base">Goree Beauty Cream with Lycopene</h4>
+            <p class="text-xs text-slate-500 mt-2">222 cca FF, DHA Phase 4, Lahore. Tested levels up to <strong>24,000 ppm</strong>.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-600 font-medium">Regulatory Alerts:</span>
+            <span class="text-slate-800 font-semibold">Philippines FDA, US FDA, Brunei, EU</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase text-rose-600 bg-rose-50 px-2 py-0.5 rounded">Golden Pearl Cosmetics</span>
+              <span class="text-xs text-slate-400">Pakistan</span>
+            </div>
+            <h4 class="font-bold text-slate-800 text-base">Golden Pearl Beauty Cream</h4>
+            <p class="text-xs text-slate-500 mt-2">Quaid-e-Azam Industrial Estate, Lahore. Tested levels up to <strong>17,000 ppm</strong>.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-600 font-medium">Regulatory Alerts:</span>
+            <span class="text-slate-800 font-semibold">UK Trading Standards, EU, US FDA</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Policy Recommendations & Toolkit -->
+    <section id="action" class="bg-slate-900 text-white rounded-2xl p-8 shadow-md">
+      <div class="max-w-3xl">
+        <h3 class="text-2xl font-bold mb-3">Priority Recommendations for COP & National Enforcement</h3>
+        <p class="text-slate-300 text-sm mb-6">
+          ZMWG recommends shifting regulatory focus from retail eradication to <strong>supply-side prohibition at manufacturing hubs</strong>:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
+        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+          <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold mb-3">1</div>
+          <h4 class="font-semibold text-white mb-1">Target Source Manufacturing</h4>
+          <p class="text-slate-400 text-xs">Regulate raw mercury chemical supply chains to prevent diversion of ammoniated mercury into cosmetic formulating facilities.</p>
+        </div>
+
+        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold mb-3">2</div>
+          <h4 class="font-semibold text-white mb-1">E-Commerce Platform Liability</h4>
+          <p class="text-slate-400 text-xs">Mandate proactive AI filtering and swift de-listing on global platforms (Daraz, Shopee, Lazada, Amazon, Jumia) to stop keyword circumvention.</p>
+        </div>
+
+        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+          <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold mb-3">3</div>
+          <h4 class="font-semibold text-white mb-1">Port of Entry Surveillance</h4>
+          <p class="text-slate-400 text-xs">Equip customs and trading standards inspectors with portable handheld XRF analyzers for rapid screening at container borders.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-8 px-4 text-center text-xs">
+    <p>Zero Mercury Working Group (ZMWG) &copy; 2026. Compiled from the Zero Out Toxic Production October 2025 Full Report & Global Campaign Catalog.</p>
+  </footer>
+
+  <!-- Script for Interactive Tables & Charts -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Data Set from Report Annex F & Database
+    const sampleData = [
+      { brand: "Goree", product: "Beauty Cream with Lycopene", country: "United States", channel: "aleenacosmetics.com", hg: 24000 },
+      { brand: "Goree", product: "Beauty Cream with Lycopene", country: "Philippines", channel: "shopee.ph", hg: 19301 },
+      { brand: "Goree", product: "Beauty Cream with Lycopene", country: "United States", channel: "axabeautyshop.com", hg: 15000 },
+      { brand: "Goree", product: "Beauty Cream with Lycopene", country: "Pakistan", channel: "Local market", hg: 3707.12 },
+      { brand: "Goree", product: "Beauty Cream with Lycopene", country: "Pakistan", channel: "Facebook", hg: 3257.17 },
+      { brand: "Goree", product: "Beauty Cream with Lycopene", country: "Pakistan", channel: "daraz.pk", hg: 2593.42 },
+      { brand: "Golden Pearl", product: "Beauty Cream", country: "United States", channel: "aleenacosmetics.com", hg: 17000 },
+      { brand: "Golden Pearl", product: "Beauty Cream", country: "United States", channel: "axabeautyshop.com", hg: 17000 },
+      { brand: "Golden Pearl", product: "Beauty Cream", country: "Kenya", channel: "jiji.co.ke", hg: 10409 },
+      { brand: "Golden Pearl", product: "Beauty Cream", country: "Philippines", channel: "shopee.ph", hg: 9670 },
+      { brand: "Golden Pearl", product: "Beauty Cream", country: "Pakistan", channel: "Local market", hg: 2267.49 },
+      { brand: "Golden Pearl", product: "Beauty Cream", country: "Pakistan", channel: "Manufacturer Site", hg: 2149.06 },
+      { brand: "Golden Pearl", product: "Beauty Cream", country: "Pakistan", channel: "daraz.pk", hg: 2040.13 },
+      { brand: "Faiza", product: "Beauty Cream", country: "United States", channel: "aleenacosmetics.com", hg: 15000 },
+      { brand: "Faiza", product: "Beauty Cream", country: "United States", channel: "axabeautyshop.com", hg: 15000 },
+      { brand: "Faiza", product: "Beauty Cream", country: "Philippines", channel: "lazada.com.ph", hg: 14320 },
+      { brand: "Faiza", product: "Beauty Cream", country: "Kenya", channel: "kilimall.co.ke", hg: 9986 },
+      { brand: "Faiza", product: "Beauty Cream", country: "Kenya", channel: "jumia.co.ke", hg: 9232 },
+      { brand: "Faiza", product: "Beauty Cream", country: "Pakistan", channel: "daraz.pk", hg: 2806.25 },
+      { brand: "Faiza", product: "Beauty Cream", country: "Pakistan", channel: "Manufacturer Site", hg: 2708.24 },
+      { brand: "Faiza", product: "Beauty Cream", country: "Pakistan", channel: "Local market", hg: 2393.25 },
+      { brand: "Aneeza Gold", product: "Beauty Cream Avocado & Aloe", country: "Kenya", channel: "kilimall.co.ke", hg: 14167 },
+      { brand: "Aneeza Gold", product: "Beauty Cream Avocado & Aloe", country: "Philippines", channel: "lazada.com.ph", hg: 6164.5 },
+      { brand: "Parley", product: "Goldie Advanced Pearl & Shine", country: "Philippines", channel: "shopee.ph", hg: 13999 },
+      { brand: "Parley", product: "Goldie Advanced Pearl & Shine", country: "Pakistan", channel: "Facebook", hg: 3083.76 },
+      { brand: "Parley", product: "Goldie Advanced Pearl & Shine", country: "Pakistan", channel: "Manufacturer Site", hg: 2960.45 },
+      { brand: "Parley", product: "Goldie Advanced Pearl & Shine", country: "Kenya", channel: "jiji.co.ke", hg: 0.24 },
+      { brand: "Parley", product: "Goldie Advanced Pearl & Shine", country: "Kenya", channel: "jumia.co.ke", hg: 0.03 },
+      { brand: "Face Fresh", product: "Beauty Cream", country: "United States", channel: "aleenacosmetics.com", hg: 2200 },
+      { brand: "Face Fresh", product: "Beauty Cream", country: "United States", channel: "axabeautyshop.com", hg: 1900 },
+      { brand: "Face Fresh", product: "Beauty Cream", country: "Pakistan", channel: "Local market", hg: 828.75 },
+      { brand: "Face Fresh", product: "Beauty Cream", country: "Pakistan", channel: "Facebook", hg: 528.94 },
+      { brand: "Face Fresh", product: "Beauty Cream", country: "Pakistan", channel: "Manufacturer Site", hg: 368.99 },
+      { brand: "Face Fresh", product: "Beauty Cream", country: "Pakistan", channel: "daraz.pk", hg: 99.63 }
+    ];
+
+    // Render Table
+    function renderTable(data) {
+      const tbody = document.getElementById('databaseTableBody');
+      tbody.innerHTML = '';
+
+      data.forEach(row => {
+        const isIllegal = row.hg > 1.0;
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50 transition border-b border-slate-100";
+        tr.innerHTML = `
+          <td class="px-6 py-3 font-medium text-slate-900">${row.brand} <span class="text-xs text-slate-500 block">${row.product}</span></td>
+          <td class="px-6 py-3">${row.country}</td>
+          <td class="px-6 py-3 text-slate-600 font-mono text-xs">${row.channel}</td>
+          <td class="px-6 py-3 text-right font-bold ${isIllegal ? 'text-rose-600' : 'text-emerald-600'}">${row.hg.toLocaleString()} ppm</td>
+          <td class="px-6 py-3 text-center">
+            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full ${isIllegal ? 'badge-danger' : 'badge-safe'}">
+              ${isIllegal ? 'Banned / Toxic' : 'Compliant'}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('recordCount').textContent = `Showing ${data.length} sample record(s)`;
+    }
+
+    // Filter Logic
+    function applyFilters() {
+      const query = document.getElementById('tableSearch').value.toLowerCase();
+      const country = document.getElementById('countryFilter').value;
+
+      const filtered = sampleData.filter(item => {
+        const matchesQuery = item.brand.toLowerCase().includes(query) ||
+                             item.product.toLowerCase().includes(query) ||
+                             item.channel.toLowerCase().includes(query) ||
+                             item.country.toLowerCase().includes(query);
+        const matchesCountry = country === 'ALL' || item.country === country;
+        return matchesQuery && matchesCountry;
+      });
+
+      renderTable(filtered);
+    }
+
+    document.getElementById('tableSearch').addEventListener('input', applyFilters);
+    document.getElementById('countryFilter').addEventListener('change', applyFilters);
+
+    // Initial render
+    renderTable(sampleData);
+
+    // Render Hub Chart
+    new Chart(document.getElementById('hubChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Pakistan (34%)', 'Thailand (17%)', 'China (13%)', 'USA (4%)', 'Taiwan (3%)', 'Others/Unknown (29%)'],
+        datasets: [{
+          data: [34, 17, 13, 4, 3, 29],
+          backgroundColor: ['#e11d48', '#f59e0b', '#3b82f6', '#8b5cf6', '#10b981', '#cbd5e1']
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+      }
+    });
+
+    // Render Brand Average Chart
+    new Chart(document.getElementById('brandChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Goree', 'Aneeza Gold', 'Faiza', 'Golden Pearl', 'Parley', 'Face Fresh'],
+        datasets: [{
+          label: 'Average Mercury Content (ppm)',
+          data: [11310, 10166, 8201, 7807, 3766, 988],
+          backgroundColor: '#f43f5e'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: { beginAtZero: true, title: { display: true, text: 'Concentration (ppm)' } }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+  </script>
+</body>
+</html>
